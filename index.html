@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LumiLibrary — Sistem Informasi Perpustakaan</title>
+  <link rel="icon" href="assets/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="authScreen" class="auth-screen">
+    <div class="auth-card">
+      <div class="auth-brand"><div class="brand-mark"><img src="assets/logo.svg" alt="Logo perpustakaan"></div><div><strong id="authBrandName">LumiLibrary</strong><span>Teknik Informatika</span></div></div>
+      <div id="authContent"></div>
+    </div>
+  </div>
+  <div id="toast" class="toast"></div>
+  <input type="file" id="avatarInput" accept="image/*" hidden onchange="onAvatarFile(event)">
+
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark"><img src="assets/logo.svg" alt="Logo perpustakaan"></div>
+      <div>
+        <strong id="sideBrandName">LumiLibrary</strong>
+        <span>Teknik Informatika</span>
+      </div>
+    </div>
+
+    <nav class="nav">
+      <button class="nav-item active" data-page="dashboard"><span class="nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V20h13V9.5"/></svg></span> Dashboard</button>
+      <button class="nav-item" data-page="books"><span class="nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C10.5 5 8 4.5 4.5 4.5v13c3.5 0 6 .5 7.5 2 1.5-1.5 4-2 7.5-2v-13c-3.5 0-6 .5-7.5 2z"/><path d="M12 6.5v13"/></svg></span> Katalog Buku</button>
+      <button class="nav-item" data-page="categories"><span class="nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h8v6H3zM13 5h8v6h-8zM3 13h8v6H3zM13 13h8v6h-8z"/></svg></span> Kategori &amp; Jenis</button>
+      <button class="nav-item" data-page="loans"><span class="nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span> Peminjaman</button>
+      <button class="nav-item" data-page="members"><span class="nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19.5a5.5 5.5 0 0 1 11 0"/><path d="M16 5.4a3 3 0 0 1 0 5.4"/><path d="M17.6 14.6a5.5 5.5 0 0 1 2.9 4.9"/></svg></span> <span id="memberNavLabel">Anggota</span></button>
+      <button class="nav-item" data-page="card"><span class="nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v14H3zM7 9h4v5H7zM14 9h4M14 13h4"/></svg></span> Kartu Anggota / KTM</button>
+      <button class="nav-item" data-page="returns"><span class="nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h9a7 7 0 0 1 7 7v3"/></svg></span> Pengembalian</button>
+      <button class="nav-item" data-page="reports"><span class="nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V11"/><path d="M10 20V4"/><path d="M16 20v-6"/><path d="M21 20H3"/></svg></span> Laporan</button>
+      <button class="nav-item" data-page="notifications"><span class="nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></span> Notifikasi <b id="notifBadge">0</b></button>
+      <button class="nav-item" data-page="staff"><span class="nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4v5c0 5-3 8-8 9-5-1-8-4-8-9V7zM9 12l2 2 4-4"/></svg></span> Akun Pustakawan</button>
+      <button class="nav-item" data-page="settings"><span class="nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1A1.7 1.7 0 0 0 9 19.4a1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></span> Pengaturan</button>
+    </nav>
+
+    <div class="profile-mini">
+      <div class="avatar">A</div>
+      <div><strong>Admin Perpustakaan</strong><small>Administrator</small></div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="mobile-brand"><div class="brand-mark"><img src="assets/logo.svg" alt="Logo perpustakaan"></div><strong id="mobileBrandName">LumiLibrary</strong></div>
+      <button class="menu-toggle" id="menuToggle">☰</button>
+      <div class="top-search">
+        <span>⌕</span>
+        <input id="globalSearch" placeholder="Cari buku, penulis, kategori..." autocomplete="off">
+        <kbd class="search-key">/</kbd>
+      </div>
+      <div class="top-actions">
+        <button class="icon-btn theme-btn" id="themeToggle" onclick="toggleTheme()" title="Ganti tema" aria-label="Ganti tema"></button>
+        <div class="notif" id="notifMenu">
+          <button class="icon-btn" id="notifBtn" onclick="toggleNotif(event)" title="Notifikasi" aria-label="Notifikasi" aria-haspopup="true" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg><span id="topNotifDot"></span></button>
+          <div class="notif-pop" id="notifPop">
+            <div class="notif-head"><strong>Notifikasi</strong><button class="link-btn" onclick="markAllRead();renderNotifPop()">Tandai dibaca</button></div>
+            <div class="notif-list" id="notifList"></div>
+            <button class="notif-all" onclick="closeNotif();go('notifications')">Lihat semua notifikasi</button>
+          </div>
+        </div>
+        <div class="account" id="accountMenu">
+          <button class="account-btn" id="accountBtn" onclick="toggleAccount(event)" aria-haspopup="menu" aria-expanded="false" title="Menu akun">
+            <span class="avatar small" id="userAvatar">A</span>
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="account-pop" id="accountPop" role="menu">
+            <div class="account-head">
+              <span class="avatar" id="accountAvatar">A</span>
+              <div><strong id="accountName">Admin</strong><small id="accountRole">Administrator</small></div>
+            </div>
+            <div class="account-list">
+              <button role="menuitem" onclick="closeAccount();openProfileModal()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.4"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg> Edit profil</button>
+              <button role="menuitem" onclick="closeAccount();pickAvatar()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.2"/></svg> Ubah foto profil</button>
+              <button role="menuitem" onclick="closeAccount();openPasswordModal()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="10" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg> Ubah password</button>
+              <button role="menuitem" class="danger" onclick="closeAccount();logout()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"/><path d="M10 8l-4 4 4 4"/><path d="M6 12h10"/></svg> Keluar</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <section id="app"></section>
+  </main>
+
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal" id="modal"></div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
